@@ -1395,12 +1395,14 @@ end)
 coroutine.resume(bridge)
 
 local function hook(self, method, ...)
+    if not checkcaller() then
     local args = {...}
     local trace = Utils.GetCallStack()
     task.spawn(function()
         setthreadidentity(8)
         coroutine.resume(bridge, self, args, method, trace)
     end)
+end
 end
 
 local oldNamecall, oldFireServer, oldInvokeServer

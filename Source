@@ -1417,7 +1417,6 @@ end)
 
 oldFireServer = hookfunction(getrawmetatable(game).__index(Instance.new("RemoteEvent"), "FireServer"), newcclosure(function(self, ...)
     hook(self, "FireServer", ...)
-    print(self,debug.traceback())
     return oldFireServer(self, ...)
 end))
 
